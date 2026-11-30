@@ -125,7 +125,7 @@ if platform.machine() == 'x86_64':
         # zoo
         (
             'zoo_2.10-28_amd64.deb',
-            'http://launchpadlibrarian.net/230277773',
+            'http://archive.ubuntu.com/ubuntu/pool/universe/z/zoo',
             '953f4f94095ef3813dfd30c8977475c834363aaabce15ab85ac5195e52fd816a',
         ),
         # sasquatch
