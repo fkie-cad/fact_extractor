@@ -222,7 +222,15 @@ def _install_external_deb_deps():
     with TemporaryDirectory(prefix='patool') as build_directory, OperateInDirectory(build_directory):
         for file_name, url, sha256 in EXTERNAL_DEB_DEPS:
             try:
-                run(split(f'wget {url}/{file_name}'), check=True, env=os.environ)
+                # wget does not retry HTTP errors by default, but some servers (e.g. for zoo) often respond with 503
+                run(
+                    split(
+                        'wget --tries=10 --waitretry=10 --retry-connrefused '
+                        f'--retry-on-http-error=429,500,502,503,504 {url}/{file_name}'
+                    ),
+                    check=True,
+                    env=os.environ,
+                )
                 if not _sha256_hash_file(Path(file_name)) == sha256:
                     raise InstallationError(f'Wrong file hash: {file_name}')
                 run(split(f'sudo dpkg -i {file_name}'), capture_output=True, check=True)
