@@ -34,4 +34,4 @@ pylibfdt==1.7.2.post2
 # xiaomi hdr
 structlog~=25.1.0
 # unblob
-unblob==26.3.30
+unblob==26.6.4
